@@ -1,0 +1,19 @@
+{
+  "name": "myanvelo-finance-app",
+  "version": "3.0.0",
+  "private": true,
+  "description": "MYANVELO V3 local-first secure finance planner",
+  "scripts": {
+    "prepare-web": "node -e \"const fs=require('fs'),p=require('path');fs.mkdirSync('www',{recursive:true});for(const f of ['index.html','style.css','app.js','manifest.json','sw.js','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png']){if(fs.existsSync(f))fs.copyFileSync(f,p.join('www',f));}\"",
+    "android:init": "npm run prepare-web && npx cap add android && node scripts/apply-icons.cjs && npx cap sync android",
+    "android:sync": "npm run prepare-web && node scripts/apply-icons.cjs && npx cap sync android",
+    "android:release": "npm run prepare-web && node scripts/apply-icons.cjs && npx cap sync android && cd android && ./gradlew assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

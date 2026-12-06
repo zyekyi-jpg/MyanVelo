@@ -1,0 +1,30 @@
+MYANVELO Android device test checklist
+=====================================
+
+Before upgrading from Iris
+- Create an old-app JSON backup and keep it outside the phone.
+- Install the MYANVELO debug build, open it, set the new data password, and confirm existing Iris transactions appear.
+- Verify the old transaction localStorage key is removed only after the encrypted-vault write completes.
+
+Core finance and localization
+- Switch Myanmar ↔ English; check entry, list, filters, reports, dialogs, errors, settings, and generated PDF/print view.
+- Add, edit, delete, undo-delete, and filter income/expense entries in MMK and another currency.
+- Check monthly budget remaining/overrun, savings target progress, previous-month comparison, recurring due dates, payment posting, quick templates, and category rules.
+
+Security and files
+- Lock and unlock the vault using the data password; try an incorrect password. Close/reopen the app and confirm the password is required again.
+- Confirm the vault database row is encrypted and that wrong backup passwords or a modified backup fail integrity verification.
+- Export an encrypted backup; restore to a clean app, test merge and replace, and confirm the preview counts. Store the backup password separately.
+- Export CSV; import it back; verify duplicate rows are flagged, invalid rows skipped, and selected new rows imported. Compare against a bank statement.
+- Test PIN lock, background return after more than one minute, biometric flow where supported, Android Downloads/share behavior, and offline operation.
+
+Known scope limits
+- Recurring reminders are in-app reminders on app open, not Android background notifications. No home-screen widget, attachment/receipt capture, or encrypted SQLite/SQLCipher engine is included; the encrypted local store is an AES-GCM-protected IndexedDB vault.
+- CSV duplicate detection is heuristic; user review is required before import.
+
+V3 additions
+- Add a transaction with receipt photo, edit it, confirm receipt indicator remains, export encrypted backup, restore, and verify attachment survives.
+- Test speech entry on supported English and Myanmar-capable Android/browser combinations; confirm keyboard dictation fallback.
+- Request notification permission; confirm the app does not promise background delivery after force-close.
+- Enter an incorrect PIN 5 times and verify the 30-second cooldown; confirm correct PIN works after cooldown.
+- Build `assembleRelease` using the release GitHub Actions workflow. Configure private signing separately before Play Store submission.

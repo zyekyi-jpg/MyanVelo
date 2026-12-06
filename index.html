@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08183b">
+<meta name="description" content="MYANVELO — local-first income and expense planner">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MYANVELO">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<title>MYANVELO</title>
+</head>
+<body>
+<div id="dataSetup" class="gate hidden">
+  <form id="dataSetupForm" class="gatebox">
+    <div class="brandMark">M</div>
+    <h2 data-i18n="secureSetup">Protect your local data</h2>
+    <p class="muted" data-i18n="secureSetupNote">Create a data password. Your finance database will be encrypted on this device. Keep a separate encrypted backup too.</p>
+    <input id="dataPassword" type="password" autocomplete="new-password" minlength="8" required data-i18n-placeholder="password8" placeholder="Data password (8+ characters)">
+    <input id="dataPasswordConfirm" type="password" autocomplete="new-password" minlength="8" required data-i18n-placeholder="confirmPassword" placeholder="Confirm password">
+    <p id="dataSetupError" class="note red"></p>
+    <button class="wide" type="submit" data-i18n="createVault">Create encrypted vault</button>
+    <p class="note warning" data-i18n="passwordWarning">If you lose this password, the encrypted local data cannot be recovered. Export a backup and store its password safely.</p>
+  </form>
+</div>
+<div id="dataUnlock" class="gate hidden">
+  <form id="dataUnlockForm" class="gatebox">
+    <div class="brandMark">M</div>
+    <h2 data-i18n="unlockVault">Unlock MYANVELO</h2>
+    <p class="muted" data-i18n="unlockVaultNote">Enter your data password to decrypt the finance database on this device.</p>
+    <input id="unlockDataPassword" type="password" autocomplete="current-password" required data-i18n-placeholder="dataPassword" placeholder="Data password">
+    <p id="dataUnlockError" class="note red"></p>
+    <button class="wide" type="submit" data-i18n="unlock">Unlock</button>
+  </form>
+</div>
+<div id="lockScreen" class="lockscreen hidden">
+  <div class="lockbox">
+    <h2>MYANVELO</h2>
+    <p class="muted" data-i18n="enterPin">Enter your PIN to continue</p>
+    <input id="unlockPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="PIN" data-i18n-aria-label="pinLabel">
+    <button id="unlockBtn" class="wide" data-i18n="open">Open</button>
+    <button id="bioUnlock" class="secondary wide hidden" data-i18n="biometricUnlock">Unlock with biometrics</button>
+    <p id="lockError" class="note red"></p>
+  </div>
+</div>
+
+<div id="mainApp" class="hidden">
+<header class="top">
+  <h1>MYANVELO</h1>
+  <button id="installBtn" class="small light hidden" data-i18n="install">Install</button>
+</header>
+<main class="app">
+<section id="page-home" class="page">
+  <div class="card balance">
+    <div class="muted" data-i18n="balanceMMK">Balance (MMK)</div>
+    <strong id="balance"></strong>
+    <div class="split">
+      <div><span class="muted" data-i18n="income">Income</span><b id="incomeTotal"></b></div>
+      <div><span class="muted" data-i18n="expense">Expense</span><b id="expenseTotal"></b></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2 id="formTitle" data-i18n="newEntry">New entry</h2>
+    <form id="txForm">
+      <div class="seg" role="radiogroup" aria-label="Type">
+        <label><input type="radio" name="type" value="expense" checked><span data-i18n="expense">Expense</span></label>
+        <label><input type="radio" name="type" value="income"><span data-i18n="income">Income</span></label>
+      </div>
+      <div class="grid">
+        <div class="field full"><label for="amount" data-i18n="amount">Amount</label><input id="amount" type="number" inputmode="decimal" min="0.01" step="any" required></div>
+        <div class="field"><label for="currency" data-i18n="currency">Currency</label><select id="currency"><option>MMK</option><option>USD</option><option>THB</option><option>EUR</option><option>SGD</option><option>CNY</option><option>MYR</option><option>JPY</option></select></div>
+        <div class="field"><label for="category" data-i18n="category">Category</label><select id="category"></select></div>
+        <div class="field full hidden" id="rateField"><label for="rate" id="rateLabel"></label><input id="rate" type="number" inputmode="decimal" min="0.000001" step="any" value="1" required></div>
+        <div class="field full"><label for="description" data-i18n="descriptionOptional">Description (optional)</label><input id="description" maxlength="120" data-i18n-placeholder="descriptionExample" placeholder="e.g. restaurant"></div>
+        <div class="field full"><label for="receiptFile" data-i18n="receiptPhoto">Receipt photo (optional)</label><input id="receiptFile" type="file" accept="image/*" capture="environment"><div id="receiptPreview" class="note"></div><button type="button" id="voiceEntryBtn" class="secondary wide" data-i18n="voiceEntry">🎙 Voice entry</button><p class="note" data-i18n="voiceSupportNote">Voice recognition availability depends on your Android/browser and language support.</p></div>\n        <div class="field full"><label for="date" data-i18n="date">Date</label><input id="date" type="date" required></div>
+      </div>
+      <button type="submit" id="saveBtn" class="wide" data-i18n="save">Save</button>
+      <button type="button" id="cancelEdit" class="secondary wide hidden" data-i18n="cancelEdit">Cancel edit</button>
+    </form>
+  </div>
+  <div class="card"><h2 data-i18n="quickEntry">Quick entry</h2><div id="quickTemplates" class="templateList"></div><button id="saveTemplateBtn" class="secondary wide" data-i18n="saveTemplate">Save current form as a quick template</button></div>
+</section>
+
+<section id="page-list" class="page hidden">
+  <div class="card">
+    <input id="search" type="search" data-i18n-placeholder="search" placeholder="Search" aria-label="Search">
+    <div class="filters">
+      <select id="month" aria-label="Month"></select>
+      <select id="filterType" aria-label="Type"><option value="all" data-i18n="allTypes">All income/expense</option><option value="income" data-i18n="income">Income</option><option value="expense" data-i18n="expense">Expense</option></select>
+      <select id="filterCategory" class="full" aria-label="Category"></select>
+    </div>
+  </div>
+  <div class="card">
+    <div class="head"><h2><span data-i18n="transactions">Transactions</span> <span class="pill" id="shownCount"></span></h2><button class="secondary small" id="csvBtn" data-i18n="exportCSV">Export CSV</button></div>
+    <div id="list"></div>
+  </div>
+  <div class="card"><h2 data-i18n="csvReconcile">CSV import & reconciliation</h2><p class="note" data-i18n="csvNote">Import CSV columns: Date, Type, Category, Description, Amount, Currency, MMK rate. Matching rows are flagged as possible duplicates before import.</p><button class="secondary wide" id="csvImportBtn" data-i18n="chooseCSV">Choose CSV file</button><input id="csvFile" type="file" accept=".csv,text/csv" class="hidden"><div id="csvPreview"></div></div>
+  <div class="card"><div class="head"><h2 data-i18n="auditHistory">Change history</h2><button class="secondary small" id="undoBtn" data-i18n="undo">Undo last delete</button></div><div id="auditList"></div></div>
+</section>
+
+<section id="page-report" class="page hidden">
+  <div class="card">
+    <div class="field"><label for="reportMonth" data-i18n="selectMonth">Select month</label><select id="reportMonth"></select></div>
+    <div class="stats">
+      <div><span class="muted" data-i18n="income">Income</span><b class="green" id="reportIncome"></b></div>
+      <div><span class="muted" data-i18n="expense">Expense</span><b class="red" id="reportExpense"></b></div>
+    </div>
+    <p><span data-i18n="net">Net</span>: <strong id="reportNet"></strong></p>
+    <div class="comparison" id="monthComparison"></div>
+  </div>
+  <div class="card"><h2 data-i18n="spendingByCategory">Spending by category</h2><div id="catBars"></div></div>
+  <button id="pdfBtn" class="wide no-print" data-i18n="exportPDF">Export PDF report</button>
+  <p class="note no-print" data-i18n="pdfNote">A PDF report can be printed or saved from the selected month.</p>
+  <div id="printDetail" class="print-only"></div>
+</section>
+
+<section id="page-plan" class="page hidden">
+  <div class="card"><h2 data-i18n="monthlyBudget">Monthly budget</h2><div class="field"><label for="budgetAmount" data-i18n="budgetMMK">Budget amount (MMK)</label><input id="budgetAmount" type="number" min="0" step="any"></div><button id="saveBudgetBtn" class="wide" data-i18n="saveBudget">Save budget</button><div id="budgetStatus" class="planStatus"></div></div>
+  <div class="card"><h2 data-i18n="savingsGoal">Savings goal</h2><div class="grid"><div class="field"><label for="goalName" data-i18n="goalName">Goal name</label><input id="goalName" maxlength="60"></div><div class="field"><label for="goalTarget" data-i18n="targetMMK">Target (MMK)</label><input id="goalTarget" type="number" min="0" step="any"></div><div class="field full"><label for="goalSaved" data-i18n="savedMMK">Already saved (MMK)</label><input id="goalSaved" type="number" min="0" step="any"></div></div><button id="saveGoalBtn" class="wide" data-i18n="saveGoal">Save savings goal</button><div id="goalStatus" class="planStatus"></div></div>
+  <div class="card"><h2 data-i18n="recurringBills">Recurring bills</h2><form id="billForm"><div class="grid"><div class="field"><label for="billTitle" data-i18n="billName">Bill name</label><input id="billTitle" required maxlength="60"></div><div class="field"><label for="billAmount" data-i18n="amountMMK">Amount (MMK)</label><input id="billAmount" type="number" min="0.01" step="any" required></div><div class="field"><label for="billNext" data-i18n="nextDue">Next due</label><input id="billNext" type="date" required></div><div class="field"><label for="billFrequency" data-i18n="frequency">Frequency</label><select id="billFrequency"><option value="monthly" data-i18n="monthly">Monthly</option><option value="weekly" data-i18n="weekly">Weekly</option><option value="yearly" data-i18n="yearly">Yearly</option></select></div></div><button class="wide" type="submit" data-i18n="addBill">Add bill reminder</button></form><p class="note" data-i18n="reminderNote">Reminders appear when the app is opened; background notifications are not enabled in this build.</p><div id="billList"></div></div>
+  <div class="card"><h2 data-i18n="forecast">Cash-flow estimate</h2><p id="forecastStatus" class="planStatus"></p></div>
+</section>
+
+<section id="page-settings" class="page hidden">
+  <div class="card"><h2 data-i18n="preferences">Preferences</h2><button id="enableNotifyBtn" class="secondary wide" type="button">Enable bill reminder notifications (when app is open)</button><p class="note">Notifications are shown only while the app is running; Android background scheduling is not enabled in this build.</p><div class="field"><label for="languageSelect" data-i18n="language">Language</label><select id="languageSelect"><option value="my">မြန်မာ</option><option value="en">English</option></select></div></div>
+  <div class="card"><h2 data-i18n="backupRestore">Encrypted backup & restore</h2><button id="backupBtn" class="wide" data-i18n="createBackup">Create encrypted backup</button><button id="restoreBtn" class="secondary wide" data-i18n="restoreBackup">Restore backup</button><input id="restoreFile" type="file" accept=".json,application/json" class="hidden"><p class="note" data-i18n="backupNote">Backups are encrypted with AES-GCM. The password cannot be recovered. Restore previews records and supports merge or replace.</p><p class="note" id="lastBackup"></p></div>
+  <div class="card"><h2 data-i18n="localProtection">Local data protection</h2><p class="note" data-i18n="databaseEncryptionNote">The local IndexedDB vault is encrypted using AES-GCM; a password-derived key is held only while the app session is open. Export a backup before changing devices or clearing app data.</p><p id="legacyRecoveryNotice" class="note warning hidden" data-i18n="legacyRecoveryNote">Some legacy data could not be parsed automatically. The original content is preserved inside the encrypted vault and encrypted backups; keep a backup before continuing.</p><button id="lockDataBtn" class="secondary wide" data-i18n="lockVault">Lock encrypted vault</button></div>
+  <div class="card"><h2 data-i18n="pinLock">PIN lock</h2><div class="grid"><div class="field"><label for="newPin" data-i18n="newPin">New PIN (4–8 digits)</label><input id="newPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></div><div class="field"><label for="confirmPin" data-i18n="confirmPin">Confirm PIN</label><input id="confirmPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></div></div><button id="setPinBtn" class="wide" data-i18n="setPin">Set PIN</button><button id="bioSetupBtn" class="secondary wide" data-i18n="setupBiometric">Set up biometrics</button><button id="removePinBtn" class="danger wide" data-i18n="removePin">Remove PIN</button><p class="note" data-i18n="pinInfo">The PIN is an app lock. The encrypted vault uses your separate data password.</p></div>
+  <div class="card"><h2 data-i18n="quickRules">Quick-entry rules</h2><p class="note" data-i18n="quickRulesNote">Save frequent entry templates on the Home tab. Use a description containing a saved rule keyword to auto-select its category.</p><div class="grid"><div class="field"><label for="ruleKeyword" data-i18n="keyword">Keyword</label><input id="ruleKeyword" maxlength="40"></div><div class="field"><label for="ruleCategory" data-i18n="category">Category</label><select id="ruleCategory"></select></div></div><button id="addRuleBtn" class="wide" data-i18n="addRule">Add auto-category rule</button><div id="ruleList"></div></div>
+  <div class="card"><h2 data-i18n="privacy">Privacy & compatibility</h2><p class="note" data-i18n="deviceTestNotice">Test backup/restore, downloads, app locking, and reminders on your own Android device. This package includes a reproducible debug-build workflow; device-specific behavior is not certified here.</p></div>
+</section>
+</main>
+<nav class="tabs">
+  <button data-page="home" class="on">＋<span data-i18n="entryTab">Entry</span></button>
+  <button data-page="list">☰<span data-i18n="recordsTab">Records</span></button>
+  <button data-page="report">◔<span data-i18n="reportsTab">Reports</span></button>
+  <button data-page="plan">◉<span data-i18n="planTab">Plan</span></button>
+  <button data-page="settings">⚙<span data-i18n="settingsTab">Settings</span></button>
+</nav>
+</div>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

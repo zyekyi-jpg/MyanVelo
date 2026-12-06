@@ -1,0 +1,8 @@
+{
+  "appId": "com.iris.financetracker",
+  "appName": "MYANVELO",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
