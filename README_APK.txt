@@ -12,7 +12,9 @@ Implemented in this project
 - Encrypted JSON backup with AES-GCM, integrity verification, restore preview, and merge/replace options.
 - CSV export/import for documented transaction columns, duplicate candidate detection, and pre-import reconciliation preview.
 - Monthly budget status, savings goal progress/estimate, recurring bill due reminders when the app is opened, three-month net cash-flow estimate, quick-entry templates, keyword-to-category rules, audit history, and undo of the most recent deletion.
-- Receipt photo attachment (image stored inside the encrypted transaction vault; backup size may increase), speech-to-text description entry where browser/Android speech recognition is supported, and optional browser notification permission while the app is open.\n- PIN failed-attempt throttling (5 failures trigger a 30-second cooldown) and existing 60-second background auto-lock.\n- GitHub Actions workflows for debug APK and Android release-variant APK artifacts.
+- Receipt photo attachment (image stored inside the encrypted transaction vault; backup size may increase), speech-to-text description entry where browser/Android speech recognition is supported, and optional browser notification permission while the app is open.
+- PIN failed-attempt throttling (5 failures trigger a 30-second cooldown) and existing 60-second background auto-lock.
+- GitHub Actions workflows for debug APK and Android release-variant APK artifacts.
 - External html2pdf/CDN runtime was removed; PDF reports use the Android/browser print-to-PDF flow. No Excel library is bundled. Cloud Backup, Multi-device Sync, and AI Finance Assistant are intentionally excluded.
 
 Important security and compatibility notes
@@ -74,3 +76,8 @@ In GitHub repository Settings > Secrets and variables > Actions, add:
 
 Then push a `v3.0.0`-style tag or manually run “Build and sign MYANVELO Android release APK” from Actions. Download the `MYANVELO-signed-release-apk` artifact. Back up the keystore and passwords securely; the same signing identity is needed for future app updates.
 - The app remains a Capacitor 6 web app. Native Android background notification scheduling and native biometric plugin conversion are not claimed as complete; test on real target Android devices before publishing.
+
+
+Direct Signed Release Build Note (Updated)
+-----------------------------------------
+- `signing/MYANVELO-release-signing.jks` is bundled directly in this archive and configured in `.github/workflows/build-release-apk.yml` so you can build `MYANVELO-release-signed.apk` without configuring GitHub repository secrets. Keep the repository private.
